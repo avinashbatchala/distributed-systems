@@ -1,0 +1,43 @@
+ERLANG EXERCISES - COMMANDS
+
+Run all commands from the erlang/ directory.
+
+Compile everything:
+erlc -Wall -o ex7 ex7/ex7.erl
+erlc -Wall -o ex8 ex8/clock.erl ex8/timer_process.erl
+
+Start an Erlang shell with both exercise directories on the code path:
+erl -pa ex7 -pa ex8
+
+Tutorial 7 - sequential Erlang:
+ex7:convert(10, inch).
+ex7:convert(100, cm).
+ex7:convert(30, miles).
+ex7:maxitem([]).
+ex7:maxitem([-2,-3]).
+ex7:maxitem([1,2,3,1]).
+ex7:maxitem_trace([4,1,7,2]).
+F = fun(X) -> 2 * X * X * X - 12 * X + 3 end.
+ex7:diff(F, 3, 1.0e-10).
+
+Tutorial 8 - clock:
+C = clock:start(1000).
+clock:get(C).
+clock:set(C, 100).
+clock:pause(C).
+clock:resume(C).
+clock:trace(C, on).
+clock:trace(C, off).
+clock:stop(C).
+
+Tutorial 8 - timer:
+Parent = self().
+T = timer_process:start(5, fun() -> Parent ! done end, 100).
+timer_process:remaining(T).
+timer_process:pause(T).
+timer_process:resume(T).
+receive done -> done after 2000 -> timeout end.
+timer_process:cancel(T).
+
+Quit the Erlang shell:
+halt().

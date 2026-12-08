@@ -1,6 +1,10 @@
 # Compiled class file
 *.class
 
+# Erlang compiled modules and crash dumps
+*.beam
+erl_crash.dump
+
 # Log file
 *.log
 
