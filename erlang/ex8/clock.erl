@@ -144,8 +144,11 @@ loop(State = #state{
             loop(State)
     end.
 
-%% The ticker is a separate process.  It owns the timeout and therefore
-%% cannot be starved by messages delivered to the clock.
+%% The ticker is a separate process on purpose.  If the clock used
+%% receive ... after directly, every non-tick message would restart the
+%% timeout; under continuous get/set traffic the timeout could therefore
+%% never expire.  The ticker only receives stop/DOWN messages and cannot
+%% be starved by the clock's normal message traffic.
 ticker(Clock, IntervalMs, Token) ->
     Monitor = erlang:monitor(process, Clock),
     ticker(Clock, IntervalMs, Token, Monitor).

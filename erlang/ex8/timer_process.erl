@@ -8,6 +8,7 @@
 %%% Public API:
 %%%   start(Ticks, Fun)          -> Pid   (one tick per second)
 %%%   start(Ticks, Fun, TickMs)  -> Pid   (one tick every TickMs ms)
+%%%   set(Pid, Ticks)            -> ok    (set a new remaining time span)
 %%%   pause(Pid)                 -> ok
 %%%   resume(Pid)                -> ok
 %%%   cancel(Pid)                -> ok
@@ -21,6 +22,7 @@
 -export([
     start/2,
     start/3,
+    set/2,
     pause/1,
     resume/1,
     cancel/1,
@@ -50,6 +52,13 @@ start(Ticks, Fun, TickMs)
          is_function(Fun, 0),
          is_integer(TickMs), TickMs > 0 ->
     spawn(fun() -> init(Ticks, TickMs, Fun) end).
+
+%% @doc Set a new time span, counted from the moment this message is
+%% handled.  A value of zero fires the timer immediately.
+-spec set(pid(), non_neg_integer()) -> ok.
+set(Timer, Ticks) when is_pid(Timer), is_integer(Ticks), Ticks >= 0 ->
+    Timer ! {set, Ticks},
+    ok.
 
 %% @doc Pause the countdown.
 -spec pause(pid()) -> ok.
@@ -120,6 +129,16 @@ loop(State = #state{
             loop(State#state{paused = true});
         resume ->
             loop(State#state{paused = false});
+        {set, NewRemaining} when is_integer(NewRemaining), NewRemaining >= 0 ->
+            case NewRemaining of
+                0 ->
+                    fire(State#state{remaining = 0, total = 0});
+                _ ->
+                    loop(State#state{
+                        remaining = NewRemaining,
+                        total = NewRemaining
+                    })
+            end;
         {remaining, From} when is_pid(From) ->
             From ! {timer_remaining, Remaining},
             loop(State);

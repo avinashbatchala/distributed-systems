@@ -17,43 +17,34 @@ convert(Amount, cm) ->
     {inch, Amount / 2.54}.
 
 %% @doc Return the largest item of a non-empty list.  The empty list has
-%% the neutral result 0, as required by the exercise.
+%% the neutral result 0, as required by the exercise.  The recursive path
+%% is printed with io:format as required by exercise 1c.
 -spec maxitem([number()]) -> number().
-maxitem([]) ->
-    0;
-maxitem([Head | Tail]) ->
-    maxitem(Tail, Head).
+maxitem(List) ->
+    maxitem_trace(List).
 
-%% Private helper from the hint: the first argument is the remaining
-%% list, the second one the maximum found so far.
--spec maxitem([number()], number()) -> number().
-maxitem([], Maximum) ->
-    Maximum;
-maxitem([Head | Tail], Maximum) ->
-    maxitem(Tail, max(Head, Maximum)).
-
-%% @doc Same as maxitem/1, but prints every recursive step.  Keeping the
-%% tracing variant separate means maxitem/1 itself stays free of side
-%% effects.
+%% @doc Explicit name for the traced version of maxitem/1.
 -spec maxitem_trace([number()]) -> number().
 maxitem_trace([]) ->
     io:format("maxitem([]) -> 0~n"),
     0;
 maxitem_trace([Head | Tail]) ->
     io:format("maxitem(~p): start with maximum ~p~n", [[Head | Tail], Head]),
-    maxitem_trace(Tail, Head).
+    maxitem(Tail, Head).
 
--spec maxitem_trace([number()], number()) -> number().
-maxitem_trace([], Maximum) ->
+%% Private helper from the hint: the first argument is the remaining
+%% list, the second one the maximum found so far.
+-spec maxitem([number()], number()) -> number().
+maxitem([], Maximum) ->
     io:format("maxitem([], ~p) -> ~p~n", [Maximum, Maximum]),
     Maximum;
-maxitem_trace([Head | Tail], Maximum) ->
+maxitem([Head | Tail], Maximum) ->
     NewMaximum = max(Head, Maximum),
     io:format(
         "maxitem(~p, ~p): compare ~p with ~p -> new maximum ~p~n",
         [[Head | Tail], Maximum, Head, Maximum, NewMaximum]
     ),
-    maxitem_trace(Tail, NewMaximum).
+    maxitem(Tail, NewMaximum).
 
 %% @doc Numerically differentiate F at X using step size H.
 -spec diff(fun((number()) -> number()), number(), number()) -> number().
