@@ -46,7 +46,7 @@ clock:stop(C).
 
 Tutorial 8 - timer:
 Parent = self().
-T = timer_process:start(5, fun() -> Parent ! done end, 100).
+T = timer_process:start(500, fun() -> Parent ! done end, 100).
 timer_process:remaining(T).
 timer_process:set(T, 3).
 timer_process:pause(T).
