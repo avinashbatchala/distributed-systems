@@ -1,5 +1,8 @@
 %%%-------------------------------------------------------------------
 %%% @doc Countdown timer processes for Tutorial 8, exercise 2.
+%%% @author Avinash Batchala
+%%% @author Bhargav Parvatha
+%%% @author Nithin Gangavarapu
 %%%
 %%% Each timer is a process with its own ticker.  After a configurable
 %%% number of ticks it calls the supplied zero-argument function and then

@@ -1,5 +1,8 @@
 %%%-------------------------------------------------------------------
 %%% @doc A clock process for Tutorial 8, exercise 1.
+%%% @author Avinash Batchala
+%%% @author Bhargav Parvatha
+%%% @author Nithin Gangavarapu
 %%%
 %%% The clock stores an integer time (measured in ticks).  A separate
 %%% ticker process sends tick messages at a fixed interval, so the clock

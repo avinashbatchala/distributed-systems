@@ -1,5 +1,8 @@
 %%%-------------------------------------------------------------------
 %%% @doc Solutions for Tutorial 7, exercise 1 (sequential Erlang).
+%%% @author Avinash Batchala
+%%% @author Bhargav Parvatha
+%%% @author Nithin Gangavarapu
 %%%-------------------------------------------------------------------
 -module(ex7).
 
