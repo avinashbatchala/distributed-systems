@@ -1,5 +1,5 @@
 %%%-------------------------------------------------------------------
-%%% @doc A clock process for Tutorial 8, exercise 1.
+%%%  A clock process for Tutorial 8, exercise 1.
 %%% @author Avinash Batchala
 %%% @author Bhargav Parvatha
 %%% @author Nithin Gangavarapu
@@ -33,12 +33,12 @@
     tracing = false
 }).
 
-%% @doc Start a clock that advances by one every IntervalMs milliseconds.
+%%  Start a clock that advances by one every IntervalMs milliseconds.
 -spec start(pos_integer()) -> pid().
 start(IntervalMs) when is_integer(IntervalMs), IntervalMs > 0 ->
     spawn(fun() -> init(IntervalMs) end).
 
-%% @doc Asynchronously ask a clock for its time and wait for the reply.
+%%  Asynchronously ask a clock for its time and wait for the reply.
 -spec get(pid()) -> integer().
 get(Clock) when is_pid(Clock) ->
     Clock ! {get, self()},
@@ -49,32 +49,32 @@ get(Clock) when is_pid(Clock) ->
         erlang:error({clock_timeout, Clock})
     end.
 
-%% @doc Set a clock's internal time.
+%%  Set a clock's internal time.
 -spec set(pid(), integer()) -> ok.
 set(Clock, Value) when is_pid(Clock), is_integer(Value) ->
     Clock ! {set, Value},
     ok.
 
-%% @doc Stop incrementing the clock; get requests keep returning the
+%%  Stop incrementing the clock; get requests keep returning the
 %% current value.
 -spec pause(pid()) -> ok.
 pause(Clock) when is_pid(Clock) ->
     Clock ! pause,
     ok.
 
-%% @doc Continue incrementing the clock from its current value.
+%%  Continue incrementing the clock from its current value.
 -spec resume(pid()) -> ok.
 resume(Clock) when is_pid(Clock) ->
     Clock ! resume,
     ok.
 
-%% @doc Terminate the clock and its ticker.
+%%  Terminate the clock and its ticker.
 -spec stop(pid()) -> ok.
 stop(Clock) when is_pid(Clock) ->
     Clock ! stop,
     ok.
 
-%% @doc Turn tracing on or off.
+%%  Turn tracing on or off.
 -spec trace(pid(), on | off) -> ok.
 trace(Clock, on) when is_pid(Clock) ->
     Clock ! trace_on,

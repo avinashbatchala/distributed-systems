@@ -1,5 +1,5 @@
 %%%-------------------------------------------------------------------
-%%% @doc Solutions for Tutorial 7, exercise 1 (sequential Erlang).
+%%% Solutions for Tutorial 7, exercise 1 (sequential Erlang).
 %%% @author Avinash Batchala
 %%% @author Bhargav Parvatha
 %%% @author Nithin Gangavarapu
@@ -8,7 +8,7 @@
 
 -export([convert/2, maxitem/1, maxitem_trace/1, diff/3]).
 
-%% @doc Convert between centimetres and inches.
+%%  Convert between centimetres and inches.
 %%
 %% Note that the second argument describes the unit of the supplied
 %% value.  Any other unit (for example `miles') causes a function_clause
@@ -19,14 +19,14 @@ convert(Amount, inch) ->
 convert(Amount, cm) ->
     {inch, Amount / 2.54}.
 
-%% @doc Return the largest item of a non-empty list.  The empty list has
+%%  Return the largest item of a non-empty list.  The empty list has
 %% the neutral result 0, as required by the exercise.  The recursive path
 %% is printed with io:format as required by exercise 1c.
 -spec maxitem([number()]) -> number().
 maxitem(List) ->
     maxitem_trace(List).
 
-%% @doc Explicit name for the traced version of maxitem/1.
+%%  Explicit name for the traced version of maxitem/1.
 -spec maxitem_trace([number()]) -> number().
 maxitem_trace([]) ->
     io:format("maxitem([]) -> 0~n"),
@@ -49,7 +49,7 @@ maxitem([Head | Tail], Maximum) ->
     ),
     maxitem(Tail, NewMaximum).
 
-%% @doc Numerically differentiate F at X using step size H.
+%%  Numerically differentiate F at X using step size H.
 -spec diff(fun((number()) -> number()), number(), number()) -> number().
 diff(F, X, H) when is_function(F, 1), H =/= 0 ->
     (F(X + H) - F(X - H)) / (2 * H).

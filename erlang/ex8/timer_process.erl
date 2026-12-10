@@ -1,5 +1,5 @@
 %%%-------------------------------------------------------------------
-%%% @doc Countdown timer processes for Tutorial 8, exercise 2.
+%%%  Countdown timer processes for Tutorial 8, exercise 2.
 %%% @author Avinash Batchala
 %%% @author Bhargav Parvatha
 %%% @author Nithin Gangavarapu
@@ -43,12 +43,12 @@
     paused = false
 }).
 
-%% @doc Start a timer using the default tick length of one second.
+%%  Start a timer using the default tick length of one second.
 -spec start(non_neg_integer(), fun(() -> any())) -> pid().
 start(Ticks, Fun) ->
     start(Ticks, Fun, ?DEFAULT_TICK_MS).
 
-%% @doc Start a timer that fires after Ticks ticks of TickMs ms each.
+%%  Start a timer that fires after Ticks ticks of TickMs ms each.
 -spec start(non_neg_integer(), fun(() -> any()), pos_integer()) -> pid().
 start(Ticks, Fun, TickMs)
     when is_integer(Ticks), Ticks >= 0,
@@ -56,32 +56,32 @@ start(Ticks, Fun, TickMs)
          is_integer(TickMs), TickMs > 0 ->
     spawn(fun() -> init(Ticks, TickMs, Fun) end).
 
-%% @doc Set a new time span, counted from the moment this message is
+%%  Set a new time span, counted from the moment this message is
 %% handled.  A value of zero fires the timer immediately.
 -spec set(pid(), non_neg_integer()) -> ok.
 set(Timer, Ticks) when is_pid(Timer), is_integer(Ticks), Ticks >= 0 ->
     Timer ! {set, Ticks},
     ok.
 
-%% @doc Pause the countdown.
+%%  Pause the countdown.
 -spec pause(pid()) -> ok.
 pause(Timer) when is_pid(Timer) ->
     Timer ! pause,
     ok.
 
-%% @doc Resume a paused countdown.
+%%  Resume a paused countdown.
 -spec resume(pid()) -> ok.
 resume(Timer) when is_pid(Timer) ->
     Timer ! resume,
     ok.
 
-%% @doc Cancel the timer.  The function is not invoked.
+%%  Cancel the timer.  The function is not invoked.
 -spec cancel(pid()) -> ok.
 cancel(Timer) when is_pid(Timer) ->
     Timer ! cancel,
     ok.
 
-%% @doc Ask how many ticks are still left.
+%%  Ask how many ticks are still left.
 -spec remaining(pid()) -> non_neg_integer().
 remaining(Timer) when is_pid(Timer) ->
     Timer ! {remaining, self()},
